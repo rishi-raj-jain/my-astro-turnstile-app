@@ -1,0 +1,20 @@
+{
+	"main": "dist/_worker.js/index.js",
+	"name": "my-astro-turnstile-app",
+  "compatibility_date": "2025-12-08",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./dist"
+	},
+	"observability": {
+    "enabled": true
+  },
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAACFfvvcyeRkTIyP-",
+    "TURNSTILE_SECRET_KEY": "0x4AAAAAACFfvhCzFZfm7fYWpEpSMuq4OZQ"
+  }
+}

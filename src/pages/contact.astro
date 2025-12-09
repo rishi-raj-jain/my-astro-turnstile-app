@@ -1,0 +1,45 @@
+---
+const siteKey = import.meta.env.PROD
+  ? Astro.locals.runtime.env.TURNSTILE_SITE_KEY
+  : import.meta.env.TURNSTILE_SITE_KEY;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contact Us</title>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </head>
+  <body>
+    <h1>Contact Us</h1>
+    <form id="contact-form">
+      <input type="email" name="email" placeholder="Your email" required />
+      <textarea name="message" placeholder="Your message" required></textarea>
+      <div class="cf-turnstile" data-sitekey={siteKey}></div>
+      <button type="submit">Send Message</button>
+    </form>
+    <script>
+      const form = document.getElementById('contact-form');
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const token = formData.get('cf-turnstile-response');
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token,
+            email: formData.get('email'),
+            message: formData.get('message'),
+          }),
+        });
+        const result = await response.json();
+        if (result.success) {
+          alert('Message sent successfully!');
+          form.reset();
+        } else
+          alert('Error: ' + result.error);
+      });
+    </script>
+  </body>
+</html>
